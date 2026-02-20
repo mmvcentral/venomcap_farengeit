@@ -1,0 +1,24 @@
+Supers:
+
+Shield slash high (LvL1)  - D, F, D, F, p
+Shield slash low  (LvL1)  - D, F, D, F, k
+Jaws (LvL1) - D, B, D, B, p
+Jaws (LvL2) - D, B, D, B, p+p
+Hyper Thor (LvL3)  - D, F, D, F, p+p
+
+Specials:
+
+- D, F, p
+- D, F, p+p (EX)
+
+- D, F, k
+- D, F, k+k (EX)
+
+- D, B, k
+- D, B, k+k (EX)
+
+- D, B, p
+- D, B, p+p (EX)
+
+- D, D, p
+- D, D, p+p (EX)

@@ -1,0 +1,53 @@
+;;;; Captain Venom ;;;;
+
+; Player information
+[Info]
+name ="Captain Venom"
+displayname ="Captain Venom"
+versiondate =10_2014
+mugenversion =1.0
+localcoord = 320,240
+author ="Farengeit, Predator"
+pal.defaults =1,2,8,7,6,4,3,5,9
+
+; Files for the player
+[Files]
+cmd     =Venomcap.cmd
+cns     =Coding/System.cns
+st      =Coding/System.cns
+stcommon =common1.cns
+sprite  =Venomcap.sff
+anim    =Venomcap.air
+sound   =Venomcap.snd
+pal1=Colors/Venomcap.act
+pal2=Colors/Venomcap2.act
+pal3=Colors/New Symbiote.act
+pal4=Colors/Carnage.act
+pal5=Colors/phage.act
+pal6=Colors/Agony.act
+pal7=Colors/Lasher.act
+pal8=Colors/Riot.act
+pal9=Colors/fire symb.act
+st1=Coding/Normal.cns
+st2=Coding/Specials.cns
+st3=Coding/Helpers.cns
+st4=Coding/Supers.cns
+
+[Palette Keymap]
+x = 7 ;Press button X to select palette 1, etc.
+y = 6
+z = 4
+a = 1
+b = 2
+c = 8
+x2 = 3 ;Hold Start and press button X for palette 7, etc.
+y2 = 5
+z2 = 9
+;a2 = 10
+;b2 = 11
+;c2 = 12
+
+; Arcade mode
+[Arcade]
+intro.storyboard =
+ending.storyboard =

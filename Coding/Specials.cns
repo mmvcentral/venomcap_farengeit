@@ -1,0 +1,1778 @@
+;1000----
+[Statedef 1000]
+type = S
+movetype = A
+physics = S
+anim = 1000
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1000, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1000, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 5
+value = 1, 2
+
+[State 1000, Hit Near] 
+type = HitDef
+trigger1 = !var(16) && var(15) < 2
+trigger1 = !Time
+attr = S, SA
+damage = ceil(ifElse(fvar(11) * 85 < 7, 7, fvar(11) * 85)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,2
+guardsound = S130,0
+pausetime = 2,10
+guard.pausetime = 10,10
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 100), var(36) := -61
+air.animtype = Back
+fall.animtype = Back
+ground.type = Low
+air.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -6, -6
+air.velocity = -6,-5
+guard.velocity = -10
+airguard.velocity = -8, -3
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .58
+fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 14
+envshake.ampl = 4
+envShake.freq = 120
+
+[State 1000, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(7) >= 0
+movetype = I
+
+[State 1000, End]
+type = ChangeState
+trigger1 = !AnimTime
+value = 0
+ctrl = 1
+
+;=======================<1000 EX>===========================
+
+;1000 EX
+[Statedef 1030]
+type = S
+movetype = A
+physics = S
+anim = 1000
+ctrl = 0
+velset = 0,0
+poweradd = -500
+sprpriority = 2
+facep2 = 1
+
+[State 1030, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,12
+channel = 0
+
+[State 1030, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 4
+value = 1, 2
+
+[State 1030, EX Sound]
+type = PlaySnd
+trigger1 = !Time
+value = 0, 1000
+channel = 1
+
+[State 1030, EX Flash]
+type = VarSet
+trigger1 = !Time
+var(25) = 30
+
+[State 1030, EX FX]
+type = Explod
+trigger1 = !Time
+anim = 8210
+sprPriority = 3
+posType = p1
+pos = 4, -67
+scale = 0.5, 0.5
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1030, Fly Snd]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 1000,1
+
+[State 1030, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 2
+helpertype = normal
+stateno = 8103
+ID = 8100
+name = "Dash Dust"
+postype = p1
+pausemovetime = 255
+supermovetime = 255
+ownpal = 1
+
+[State 1030, Friction]
+type = VelMul
+trigger1 = 1
+x = .85 * ifelse (AnimElemTime(6) < 0, 1, .8)
+
+;[State 1030, PosAdd Elem 2]
+;type = PosAdd
+;trigger1 = AnimElem = 2
+;x = 20
+;
+;[State 1030, PosAdd Elem 3&12]
+;type = PosAdd
+;trigger1 = AnimElem = 3
+;trigger2 = AnimElem = 12
+;x = 10
+;
+;[State 1030, PosAdd Elem 4]
+;type = PosAdd
+;trigger1 = AnimElem = 4
+;x = 5
+;
+;[State 1030, Velocity]
+;type = VelSet
+;trigger1 = AnimElem = 4
+;x = 15
+
+[State 1030, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 1
+trigger1 = !Time
+attr = S, SA
+damage = ceil(ifElse(fvar(11) * 80 < 7, 7, fvar(11) * 80)), 10
+priority = 4, hit
+animtype = Hard
+getpower = 0, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S1000,0;S2,2
+guardsound = S130,0
+pausetime = 10,10
+guard.pausetime = 10,10
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 100), var(36) := -61
+air.animtype = Back
+fall.animtype = Back
+ground.type = Low
+air.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -9.9,-8
+air.velocity = -9.9,-8
+guard.velocity = -10
+airguard.velocity = -8.5, -4
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .58
+fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 14
+envshake.ampl = 4
+envShake.freq = 120
+id = 1030
+p2facing = 1
+
+[State 1030, TargetState];hits foe into wall
+type = TargetState
+trigger1 = MoveHit && NumTarget(1030)
+trigger1 = (Target(1030), StateNo = 5000) || (Target(1030), StateNo = 5010) || (Target(1030), StateNo = 5020)
+value = 1031
+ID = 1030
+ignoreHitPause = 1
+
+[State 1030, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(7) >= 0
+movetype = I
+
+[State 1030, End]
+type = ChangeState
+trigger1 = !AnimTime 
+value = 0
+ctrl = 1
+
+;======================<HIT BY EX KUNG FU PALM>===========================
+;Being Launched
+[StateDef 1031]
+type = A
+moveType = H
+physics = N
+velSet = 0,0
+
+[State 1031, ChangeAnim]
+type = ChangeAnim
+trigger1 = 1
+value = 5002
+
+[State 1031, End]
+type = ChangeState
+trigger1 = HitShakeOver
+value = 1032
+
+
+;Heading Towards Wall
+[StateDef 1032]
+type = A
+moveType = H
+physics = N
+
+[State 1032, HitVelSet]
+type = HitVelSet
+trigger1 = !Time
+x = 1
+y = 1
+
+[State 1032, Gravity]
+type = VelAdd
+trigger1 = 1
+y = GetHitVar(yAccel)
+
+[State 1032, ScreenBound]
+type = ScreenBound
+trigger1 = 1
+value = 1
+moveCamera = 0,1
+
+[State 1032, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1032, ChangeAnim]
+type = ChangeAnim
+trigger1 = !Time
+value = ifElse(SelfAnimExist(5052), 5052, 5030)
+
+[State 1032, Bounce Off Wall]
+type = ChangeState
+trigger1 = BackEdgeBodyDist <= 10 || FrontEdgeBodyDist <= 10
+value = 1033
+
+[State 1911, End]
+type = SelfState
+trigger1 = vel y > 0 && pos y >= 0
+value = 5100
+
+
+;Impacting Wall
+[StateDef 1033]
+type = A
+moveType = H
+physics = N
+
+[State 1033, Turn]
+type = Turn
+trigger1 = !Time
+trigger1 = FrontEdgeDist < BackEdgeDist
+
+[State 1033, PosSet]
+type = PosSet
+trigger1 = 1
+x = -160 * Facing
+
+[State 1033, PosFreeze]
+type = PosFreeze
+trigger1 = 1
+x = 1
+y = 1
+
+[State 1033, ScreenBound]
+type = ScreenBound
+trigger1 = 1
+value = 1
+moveCamera = 0,1
+
+[State 1033, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 1
+
+[State 1033, ChangeAnim]
+type = ChangeAnim
+trigger1 = 1
+value = 5010
+
+[State 1033, Impact Sound]
+type = PlaySnd
+trigger1 = !Time
+value = F7,0
+
+[State 1033, End]
+type = ChangeState
+trigger1 = Time >= 4
+value = 1034
+
+
+;Bouncing Off Wall
+[Statedef 1034]
+type = A
+moveType = H
+physics = N
+
+[State 1034, Turn]
+type = Turn
+trigger1 = !Time
+
+[State 1034, Gravity]
+type = VelAdd
+trigger1 = 1
+y = 0.5
+
+[State 1034, VelSet]
+type = VelSet
+trigger1 = !Time
+x = -2.5 ;-2.85
+y = -8.5
+
+[State 1034, ChangeAnim]
+type = ChangeAnim
+trigger1 = !Time
+value = ifElse(SelfAnimExist(5051), 5051, 5030)
+
+[State 1034, ChangeAnim]
+type = ChangeAnim
+trigger1 = Anim = 5030 && !AnimTime
+value = 5050
+
+[State 1034, ChangeAnim]
+type = ChangeAnim
+trigger1 = vel y > -3 && Anim = 5051 && SelfAnimExist(5061)
+value = 5061
+
+[State 1034, ScreenBound]
+type = ScreenBound
+trigger1 = 1
+value = 1
+moveCamera = 0,0
+
+[State 1034, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1034, End]
+type = SelfState
+trigger1 = vel y > 0 && pos y >= 0
+value = 5100
+
+;===================1100=================
+;1100 L
+[Statedef 1100]
+type = S
+movetype = A
+physics = S
+anim = 1100
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1100, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1100, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1, 4
+
+[State 1100, Jump Snd]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 40,0
+channel = 3
+
+[State 1100, StateTypeSet: Air, No Phys]
+type = StateTypeSet
+trigger1 = AnimElem = 3
+stateType = A
+physics = N
+
+[State 1100, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 2
+helperType = Normal
+stateNo = 8100
+ID = 8100
+name = "Jump Dust"
+posType = P1
+ownPal = 1
+
+[State 1100, Rising Velocity]
+type = VelSet
+trigger1 = AnimElemTime(3) = [0,2]
+x = 2
+y = -7
+
+[State 1100, Gravity]
+type = Gravity
+trigger1 = Time > 8
+
+[State 1100, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 2
+trigger1 = !Time
+attr = A, SA
+damage = ceil(ifElse(fvar(11) * 80 < 7, 7, fvar(11) * 80)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,5
+guardsound = S130,0
+pausetime = 10,12
+guard.pausetime = 12,12
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 85), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = High
+air.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -4.5, -6.5
+air.velocity = -4.5,-6.5
+guard.velocity = -8
+airguard.velocity = -6, -4
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .5
+fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 14
+envshake.ampl = 4
+envShake.freq = 120
+
+[State 1100, CtrlSet]
+type = CtrlSet
+trigger1 = Animelem = 4
+value = 1
+
+[State 1100, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(4) >= 0
+moveType = I
+
+[State 1100, End]
+type = ChangeState
+trigger1 = pos y > -vel y
+value = 52
+ctrl = 1
+
+;1100 M
+[Statedef 1110]
+type = S
+movetype = A
+physics = S
+anim = 1100
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1110, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1110, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1, 4
+
+[State 1110, Jump Snd]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 40,0
+channel = 3
+
+[State 1110, StateTypeSet: Air, No Phys]
+type = StateTypeSet
+trigger1 = AnimElem = 3
+stateType = A
+physics = N
+
+[State 1110, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 2
+helperType = Normal
+stateNo = 8100
+ID = 8100
+name = "Jump Dust"
+posType = P1
+ownPal = 1
+
+[State 1110, Rising Velocity]
+type = VelSet
+trigger1 = AnimElemTime(3) = [0,7]
+x = 3
+y = -7
+
+[State 1110, Gravity]
+type = Gravity
+trigger1 = Time > 9
+
+[State 1110, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 2
+trigger1 = !Time
+attr = A, SA
+damage = ceil(ifElse(fvar(11) * 80 < 7, 7, fvar(11) * 80)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,5
+guardsound = S130,0
+pausetime = 10,12
+guard.pausetime = 12,12
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 85), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = High
+air.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -4.5, -6.5
+air.velocity = -4.5,-6.5
+guard.velocity = -8
+airguard.velocity = -6, -4
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .5
+fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 14
+envshake.ampl = 4
+envShake.freq = 120
+
+[State 1110, CtrlSet]
+type = CtrlSet
+trigger1 = Animelem = 4
+value = 1
+
+[State 1110, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(4) >= 0
+moveType = I
+
+[State 1110, End]
+type = ChangeState
+trigger1 = pos y > -vel y
+value = 52
+ctrl = 1
+
+
+;1100 S
+[Statedef 1120]
+type = S
+movetype = A
+physics = S
+anim = 1100
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1120, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1120, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1, 4
+
+[State 1120, Jump Snd]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 40,0
+channel = 3
+
+[State 1120, StateTypeSet: Air, No Phys]
+type = StateTypeSet
+trigger1 = AnimElem = 3
+stateType = A
+physics = N
+
+[State 1120, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 2
+helperType = Normal
+stateNo = 8100
+ID = 8100
+name = "Jump Dust"
+posType = P1
+ownPal = 1
+
+[State 1120, Rising Velocity]
+type = VelSet
+trigger1 = AnimElemTime(3) = [0,10]
+x = 4-(AnimElemTime(3) >= 5)*1
+y = -7
+
+[State 1120, Gravity]
+type = Gravity
+trigger1 = Time > 10
+
+[State 1120, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 2
+trigger1 = !Time
+attr = A, SA
+damage = ceil(ifElse(fvar(11) * 80 < 7, 7, fvar(11) * 80)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,5
+guardsound = S130,0
+pausetime = 10,12
+guard.pausetime = 12,12
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 85), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = High
+air.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -4.5, -6.5
+air.velocity = -4.5,-6.5
+guard.velocity = -8
+airguard.velocity = -6, -4
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .5
+fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 14
+envshake.ampl = 4
+envShake.freq = 120
+
+[State 1120, CtrlSet]
+type = CtrlSet
+trigger1 = Animelem = 4
+value = 1
+
+[State 1120, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(4) >= 0
+moveType = I
+
+[State 1120, End]
+type = ChangeState
+trigger1 = pos y > -vel y
+value = 52
+ctrl = 1
+
+
+;=======================<1100 EX>===========================
+;1100 EX
+[Statedef 1130]
+type = S
+movetype = A
+physics = S
+anim = 1100
+ctrl = 0
+velset = 0,0
+poweradd = -500
+sprpriority = 2
+facep2 = 1
+
+[State 1130, EX Sound]
+type = PlaySnd
+trigger1 = !Time
+value = 0, 1000
+channel = 1
+
+[State 1130, EX Flash]
+type = VarSet
+trigger1 = !Time
+var(25) = 25
+
+[State 1130, EX FX]
+type = Explod
+trigger1 = !Time
+anim = 8210
+sprPriority = 3
+posType = p1
+pos = 3, -68
+scale = 0.5, 0.5
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1130, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1130, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1, 4
+
+[State 1130, Jump Snd]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 40,0
+channel = 3
+
+[State 1130, StateTypeSet: Air, No Phys]
+type = StateTypeSet
+trigger1 = AnimElem = 3
+stateType = A
+physics = N
+
+[State 1130, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 2
+helperType = Normal
+stateNo = 8100
+ID = 8100
+name = "Jump Dust"
+posType = P1
+ownPal = 1
+
+[State 1130, Rising Velocity]
+type = VelSet
+trigger1 = AnimElemTime(3) >= 0
+trigger1 = AnimElemTime(4) <= 0
+x = 5-(AnimElemTime(3) >= 5)*3
+y = -7.5
+
+[State 1130, Gravity]
+type = Gravity
+trigger1 = Time > 15
+
+[State 1130, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 3
+trigger1 = (Time%2=1) && (Time<=12)
+attr = A, SA
+damage = ceil(ifElse(fvar(11) * 80 < 7, 7, fvar(11) * 80)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,5
+guardsound = S130,0
+pausetime = 10,12
+guard.pausetime = 12,12
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 85), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = High
+air.type = High
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -2, -7
+air.velocity = -2,-7
+guard.velocity = -8
+airguard.velocity = -6, -4
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .5
+fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 14
+envshake.ampl = 4
+envShake.freq = 120
+
+[State 1130, CtrlSet]
+type = CtrlSet
+trigger1 = Animelem = 4
+value = 1
+
+[State 1130, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(4) >= 0
+moveType = I
+
+[State 1130, End]
+type = ChangeState
+trigger1 = pos y > -vel y
+value = 52
+ctrl = 1
+
+;========================<1200>=======================
+;1200-L
+[Statedef 1200]
+type = S
+movetype = A
+physics = S
+anim = 1200
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 110, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 8103
+ID = 8100
+name = "Dash Dust"
+posType = P1
+pos = -10,0
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1200, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1200, Swing Snd]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 1, 2
+
+[State 1200, PosAdd]
+type = PosAdd
+trigger1 = AnimElem = 4
+x = 10
+
+[State 1400, Velocity]
+type = VelSet
+trigger1 = AnimElemTime(4) >= 0
+;trigger1 = AnimElemTime(6) <= 0
+x = 8
+
+[State 0, VelMul]
+type = VelMul
+trigger1 =1
+x = .55
+
+[State 1200, Projectile Shield]
+type= Helper
+trigger1= AnimElem = 4
+helpertype= Normal
+stateno= 1250
+ID= 1250
+name= "Shield"
+postype= p1
+ownpal= 1
+
+[State 1200, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 1
+trigger1 = !Time
+attr = S, SA
+damage = ceil(ifElse(fvar(11) * 85 < 7, 7, fvar(11) * 85)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,2
+guardsound = S130,0
+pausetime = 5,12
+guard.pausetime = 5,12
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 100), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = Low
+air.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -9, 0
+air.velocity = -5,-3.5
+guard.velocity = -10
+airguard.velocity = -5, -3.5
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .58
+fall = 0
+air.fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 16
+envshake.ampl = 6
+envShake.freq = 150
+
+[State 1200, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(7) >= 0
+movetype = I
+
+[State 1200, Exit]
+type = ChangeState
+trigger1 = !Animtime
+value = 101
+ctrl = 1
+
+;1200-M
+[Statedef 1210]
+type = S
+movetype = A
+physics = S
+anim = 1200
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 110, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 8103
+ID = 8100
+name = "Dash Dust"
+posType = P1
+pos = -10,0
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1200, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1200, Swing Snd]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 1, 2
+
+[State 1200, PosAdd]
+type = PosAdd
+trigger1 = AnimElem = 4
+x = 10
+
+[State 1400, Velocity]
+type = VelSet
+trigger1 = AnimElemTime(4) >= 0
+;trigger1 = AnimElemTime(6) <= 0
+x = 8
+
+[State 0, VelMul]
+type = VelMul
+trigger1 =1
+x = .77
+
+[State 1200, Projectile Shield]
+type= Helper
+trigger1= AnimElem = 4
+helpertype= Normal
+stateno= 1250
+ID= 1250
+name= "Shield"
+postype= p1
+ownpal= 1
+
+[State 1200, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 1
+trigger1 = !Time
+attr = S, SA
+damage = ceil(ifElse(fvar(11) * 85 < 7, 7, fvar(11) * 85)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,2
+guardsound = S130,0
+pausetime = 5,12
+guard.pausetime = 5,12
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 100), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = Low
+air.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -9, 0
+air.velocity = -5,-3.5
+guard.velocity = -10
+airguard.velocity = -5, -3.5
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .58
+fall = 0
+air.fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 16
+envshake.ampl = 6
+envShake.freq = 150
+
+[State 1200, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(7) >= 0
+movetype = I
+
+[State 1200, Exit]
+type = ChangeState
+trigger1 = !Animtime
+value = 101
+ctrl = 1
+
+;1200-S
+[Statedef 1220]
+type = S
+movetype = A
+physics = S
+anim = 1200
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 110, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 8103
+ID = 8100
+name = "Dash Dust"
+posType = P1
+pos = -10,0
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1200, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1200, Swing Snd]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 1, 2
+
+[State 1200, PosAdd]
+type = PosAdd
+trigger1 = AnimElem = 4
+x = 10
+
+[State 1400, Velocity]
+type = VelSet
+trigger1 = AnimElemTime(4) >= 0
+;trigger1 = AnimElemTime(6) <= 0
+x = 8
+
+[State 0, VelMul]
+type = VelMul
+trigger1 =1
+x = .99
+
+[State 1200, Projectile Shield]
+type= Helper
+trigger1= AnimElem = 4
+helpertype= Normal
+stateno= 1250
+ID= 1250
+name= "Shield"
+postype= p1
+ownpal= 1
+
+[State 1200, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 1
+trigger1 = !Time
+attr = S, SA
+damage = ceil(ifElse(fvar(11) * 85 < 7, 7, fvar(11) * 85)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,2
+guardsound = S130,0
+pausetime = 5,12
+guard.pausetime = 5,12
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 100), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = Low
+air.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -9, 0
+air.velocity = -5,-3.5
+guard.velocity = -10
+airguard.velocity = -5, -3.5
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .58
+fall = 0
+air.fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 16
+envshake.ampl = 6
+envShake.freq = 150
+
+[State 1200, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(7) >= 0
+movetype = I
+
+[State 1200, Exit]
+type = ChangeState
+trigger1 = !Animtime
+value = 101
+ctrl = 1
+
+;========================<EX KUNG FU BLOW>=======================
+;1200 EX
+[Statedef 1230]
+type = S
+movetype = A
+physics = S
+anim = 1200
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 110, Dust Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 8103
+ID = 8100
+name = "Dash Dust"
+posType = P1
+pos = -10,0
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1120, EX Sound]
+type = PlaySnd
+trigger1 = !Time
+value = 0, 1000
+channel = 1
+
+[State 1120, EX Flash]
+type = VarSet
+trigger1 = !Time
+var(25) = 50
+
+[State 1120, EX FX]
+type = Explod
+trigger1 = !Time
+anim = 8210
+sprPriority = 3
+posType = p1
+pos = 3, -68
+scale = 0.5, 0.5
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1200, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1200, Swing Snd]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 1, 2
+
+[State 1200, PosAdd]
+type = PosAdd
+trigger1 = AnimElem = 4
+x = 10
+
+[State 1400, Velocity]
+type = VelSet
+trigger1 = AnimElemTime(4) >= 0
+x = 8
+
+[State 1200, Projectile Shield]
+type= Helper
+trigger1= AnimElem = 4
+helpertype= Normal
+stateno= 1250
+ID= 1250
+name= "Shield"
+postype= p1
+ownpal= 1
+
+[State 1200, Hit]
+type = HitDef
+trigger1 = !var(16) && var(15) < 4
+trigger1 = AnimElem = 4 || AnimElem = 6 || AnimElem = 8
+attr = S, SA
+damage = ceil(ifElse(fvar(11) * 55 < 7, 7, fvar(11) * 55)), 8
+priority = 4, hit
+animtype = Hard
+getpower = 30, 0
+givepower = 35, 35
+guardflag = MA
+hitflag = MAF
+hitsound = S2,2
+guardsound = S130,0
+pausetime = 6,6
+guard.pausetime = 6,6
+sparkNo = -1 + 0 * (var(33) := 8013)
+guard.sparkNo = -1 + 0 * (var(34) := 8001)
+sparkXY = -10 + 0 * (var(35) := 100), var(36) := -65
+air.animtype = Back
+fall.animtype = Back
+ground.type = Low
+air.type = Low
+ground.slidetime = 18
+ground.hittime  = 18
+guard.hittime = 18
+ground.velocity = -9, 0
+air.velocity = -5,-3.5
+guard.velocity = -10
+airguard.velocity = -5, -3.5
+airguard.ctrlTime = 16
+ground.cornerPush.velOff = 0
+guard.cornerPush.velOff = 0
+air.cornerPush.velOff = 0
+yaccel = .58
+fall = 0
+air.fall = 1
+fall.recover = 0
+forcestand = 1
+palFX.time = 12 * var(9)
+palFX.add = 255,255,255
+palFX.sinAdd= -255,-255,-255,48
+envshake.time = 16
+envshake.ampl = 6
+envShake.freq = 150
+
+[State 1200, StateTypeSet: Idle]
+type = StateTypeSet
+trigger1 = AnimElemTime(9) >= 0
+movetype = I
+
+[State 1200, Exit]
+type = ChangeState
+trigger1 = !Animtime
+value = 101
+ctrl = 1
+
+;1300----
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+anim = 1300
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1300, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1300, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 5
+
+[State 1300, Web Helper]
+type = Helper
+trigger1 = AnimElem = 4 && !numhelper(1301)
+helperType = Normal
+stateNo = 1301
+ID = 1301
+name = "Web"
+posType = P1
+pos = 70,-85
+;pauseMoveTime = 255
+;superMoveTime = 255
+ownPal = 1
+
+[State 1300, End]
+type = ChangeState
+trigger1 = !animtime 
+value = 0
+ctrl = 1
+
+;1300-EX---
+[Statedef 1310]
+type = S
+movetype = A
+physics = S
+anim = 1300
+ctrl = 0
+velset = 0,0
+poweradd = -500
+sprpriority = 2
+facep2 = 1
+
+[State 1130, EX Sound]
+type = PlaySnd
+trigger1 = !Time
+value = 0, 1000
+channel = 1
+
+[State 1130, EX Flash]
+type = VarSet
+trigger1 = !Time
+var(25) = 30
+
+[State 1130, EX FX]
+type = Explod
+trigger1 = !Time
+anim = 8210
+sprPriority = 3
+posType = p1
+pos = 3, -68
+scale = 0.5, 0.5
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1300, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1300, Swing Snd]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 5
+
+[State 1300, Web Helper]
+type = Helper
+trigger1 = AnimElem = 4 && !numhelper(1301) && !numexplod(1303)
+helperType = Normal
+stateNo = 1301
+ID = 1301
+name = "Web"
+posType = P1
+pos = 70,-85
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1300, End]
+type = ChangeState
+trigger1 = !animtime 
+value = 0
+ctrl = 1
+
+
+;1400-L---
+[Statedef 1400]
+type = S
+movetype = A
+physics = S
+anim = 1400
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1000, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1400, Hit ground EnvShake]
+type = EnvShake
+trigger1 = AnimElem = 4
+time = 10
+freq = 60
+ampl = -4
+phase = 90
+
+[State 1400, Hit ground Explod]
+type = Explod
+trigger1 =AnimElem = 4
+anim = 8102
+sprPriority = -3
+posType = P1
+pos = 60,0
+scale = 0.3,0.3
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1400, hit ground Snd]
+type = PlaySnd
+trigger1 = Animelem = 4
+value = 130, 0
+
+[State 1400, Spike Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 1401
+ID = 1401
+name = "Spike"
+posType = P1
+pos = 50,0
+facing = 1
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1400, End]
+type = ChangeState
+trigger1 = !AnimTime
+value = 0
+ctrl = 1
+
+;1400-M---
+[Statedef 1410]
+type = S
+movetype = A
+physics = S
+anim = 1400
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1000, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1400, Hit ground EnvShake]
+type = EnvShake
+trigger1 = AnimElem = 4
+time = 10
+freq = 60
+ampl = -4
+phase = 90
+
+[State 1400, Hit ground Explod]
+type = Explod
+trigger1 =AnimElem = 4
+anim = 8102
+sprPriority = -3
+posType = P1
+pos = 60,0
+scale = 0.3,0.3
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1400, hit ground Snd]
+type = PlaySnd
+trigger1 = Animelem = 4
+value = 130, 0
+
+;[State 1000, Swing Snd]
+;type = PlaySnd
+;trigger1 = Animelem = 5
+;value = 1, 2
+
+[State 110, Spike Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 1401
+ID = 1401
+name = "Spike"
+posType = P1
+pos = 100,0
+facing = 1
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1000, End]
+type = ChangeState
+trigger1 = !AnimTime
+value = 0
+ctrl = 1
+
+;1400-S---
+[Statedef 1420]
+type = S
+movetype = A
+physics = S
+anim = 1400
+ctrl = 0
+velset = 0,0
+poweradd = 50
+sprpriority = 2
+facep2 = 1
+
+[State 1000, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1400, Hit ground EnvShake]
+type = EnvShake
+trigger1 = AnimElem = 4
+time = 10
+freq = 60
+ampl = -4
+phase = 90
+
+[State 1400, Hit ground Explod]
+type = Explod
+trigger1 =AnimElem = 4
+anim = 8102
+sprPriority = -3
+posType = P1
+pos = 60,0
+scale = 0.3,0.3
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1400, hit ground Snd]
+type = PlaySnd
+trigger1 = Animelem = 4
+value = 130, 0
+
+;[State 1000, Swing Snd]
+;type = PlaySnd
+;trigger1 = Animelem = 5
+;value = 1, 2
+
+[State 110, Spike Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 1401
+ID = 1401
+name = "Spike"
+posType = P1
+pos = 150,0
+facing = 1
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1000, End]
+type = ChangeState
+trigger1 = !AnimTime
+value = 0
+ctrl = 1
+
+;1400-EX---
+[Statedef 1430]
+type = S
+movetype = A
+physics = S
+anim = 1400
+ctrl = 0
+velset = 0,0
+poweradd = -500
+sprpriority = 2
+facep2 = 1
+
+[State 1130, EX Sound]
+type = PlaySnd
+trigger1 = !Time
+value = 0, 1000
+channel = 1
+
+[State 1130, EX Flash]
+type = VarSet
+trigger1 = !Time
+var(25) = 25
+
+[State 1130, EX FX]
+type = Explod
+trigger1 = !Time
+anim = 8210
+sprPriority = 3
+posType = p1
+pos = 3, -68
+scale = 0.5, 0.5
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1000, Voice]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,0
+channel = 0
+
+[State 1400, Hit ground EnvShake]
+type = EnvShake
+trigger1 = AnimElem = 4
+time = 10
+freq = 60
+ampl = -4
+phase = 90
+
+[State 1400, Hit ground Explod]
+type = Explod
+trigger1 =AnimElem = 4
+anim = 8102
+sprPriority = -3
+posType = P1
+pos = 60,0
+scale = 0.3,0.3
+pauseMoveTime = -1
+superMoveTime = -1
+ownPal = 1
+
+[State 1400, hit ground Snd]
+type = PlaySnd
+trigger1 = Animelem = 4
+value = 130, 0
+
+[State 110, Spike Helper]
+type = Helper
+trigger1 = AnimElem = 4
+helperType = Normal
+stateNo = 1401
+ID = 1401
+name = "Spike"
+posType = P1
+pos = 50,0
+pauseMoveTime = 255
+superMoveTime = 255
+ownPal = 1
+
+[State 1000, End]
+type = ChangeState
+trigger1 = !AnimTime
+value = 0
+ctrl = 1
